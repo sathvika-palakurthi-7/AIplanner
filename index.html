@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Study Planner - Smart Exam Preparation</title>
+    <meta
+      name="description"
+      content="AI-powered study planner that helps students prepare for exams with intelligent planning and replanning capabilities"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="enhanced-styles.css" />
+  </head>
+  <body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect width="40" height="40" rx="12" fill="url(#gradient1)" />
+            <path
+              d="M20 10L28 15V25L20 30L12 25V15L20 10Z"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M20 20L28 15M20 20L12 15M20 20V30"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <defs>
+              <linearGradient id="gradient1" x1="0" y1="0" x2="40" y2="40">
+                <stop offset="0%" stop-color="#667eea" />
+                <stop offset="100%" stop-color="#764ba2" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <h1>AI Study Planner</h1>
+        </div>
+        <div class="header-stats" id="headerStats" style="display: none">
+          <div class="stat-item">
+            <span class="stat-label">Days Left</span>
+            <span class="stat-value" id="daysLeftHeader">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Progress</span>
+            <span class="stat-value" id="progressHeader">0%</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Step 1: Input Form -->
+        <section id="inputSection" class="section active">
+          <div class="section-header">
+            <h2>📚 Let's Plan Your Success</h2>
+            <p>
+              Enter your exam details and we'll create a personalized study plan
+            </p>
+          </div>
+
+          <form id="studyPlanForm" class="study-form">
+            <!-- User Name -->
+            <div class="form-group">
+              <label for="userName">
+                <span class="label-icon">👤</span>
+                Your Name
+              </label>
+              <input
+                type="text"
+                id="userName"
+                placeholder="Enter your name"
+                required
+              />
+            </div>
+
+            <!-- PDF Upload -->
+            <div class="form-group">
+              <label for="pdfUpload">
+                <span class="label-icon">📄</span>
+                Upload Study Material (PDF) - Optional
+              </label>
+              <input
+                type="file"
+                id="pdfUpload"
+                accept=".pdf"
+                class="file-input"
+              />
+              <button type="button" class="btn-secondary" id="analyzePdfBtn" style="display: none; margin-top: 0.5rem;">
+                🤖 Analyze PDF with AI
+              </button>
+              <div id="pdfAnalysisResult" class="pdf-analysis-result"></div>
+            </div>
+
+            <!-- Exam Date -->
+            <div class="form-group">
+              <label for="examDate">
+                <span class="label-icon">📅</span>
+                Exam Date
+              </label>
+              <input type="date" id="examDate" required />
+            </div>
+
+            <!-- Daily Study Hours -->
+            <div class="form-group">
+              <label for="dailyHours">
+                <span class="label-icon">⏰</span>
+                Your Daily Available Study Hours
+              </label>
+              <input
+                type="number"
+                id="dailyHours"
+                min="1"
+                max="24"
+                step="0.5"
+                placeholder="e.g., 4"
+                required
+              />
+            </div>
+
+            <!-- Preparation Days -->
+            <div class="form-group">
+              <label for="prepDays">
+                <span class="label-icon">⏳</span>
+                Number of Days Left for Preparation
+              </label>
+              <input
+                type="number"
+                id="prepDays"
+                min="1"
+                placeholder="e.g., 15"
+                required
+              />
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-primary">
+              Generate Study Plan
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M4 10H16M16 10L11 5M16 10L11 15"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </form>
+        </section>
+
+        <!-- Step 2: Study Plan Display -->
+        <section id="planSection" class="section">
+          <div class="section-header">
+            <h2>🎯 Your Personalized Study Plan</h2>
+            <button class="btn-secondary" id="editPlanBtn">Edit Details</button>
+          </div>
+
+          <!-- Overview Cards -->
+          <div class="overview-grid">
+            <div class="overview-card">
+              <div class="card-icon">📅</div>
+              <div class="card-content">
+                <h3>Days Remaining</h3>
+                <p class="card-value" id="daysLeft">-</p>
+              </div>
+            </div>
+            <div class="overview-card">
+              <div class="card-icon">📚</div>
+              <div class="card-content">
+                <h3>Total Topics</h3>
+                <p class="card-value" id="totalTopics">-</p>
+              </div>
+            </div>
+            <div class="overview-card">
+              <div class="card-icon">⏱️</div>
+              <div class="card-content">
+                <h3>Total Hours</h3>
+                <p class="card-value" id="totalHours">-</p>
+              </div>
+            </div>
+            <div class="overview-card">
+              <div class="card-icon">📊</div>
+              <div class="card-content">
+                <h3>Daily Load</h3>
+                <p class="card-value" id="dailyLoad">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workload Analysis -->
+          <div class="workload-section">
+            <h3>📊 Study Content Coverage</h3>
+            <div id="coverageReport"></div>
+            <div id="workloadAnalysis"></div>
+          </div>
+
+          <!-- Topics Lists -->
+          <div class="topics-analysis-grid">
+            <div class="analysis-card">
+              <h4 class="text-success">✅ Important Topics to Cover</h4>
+              <ul id="importantTopicsList" class="topics-list"></ul>
+            </div>
+            <div class="analysis-card" id="skippedTopicsCard" style="display: none;">
+              <h4 class="text-danger">⏭️ Skipped Topics (Time Constraint)</h4>
+              <ul id="skippedTopicsList" class="topics-list"></ul>
+            </div>
+          </div>
+
+          <!-- Day-wise Plan -->
+          <div class="plan-section">
+            <h3>📅 Day-wise Study Plan</h3>
+            <div id="dayWisePlan"></div>
+          </div>
+
+          <!-- Practice Questions Section -->
+          <div class="plan-section">
+            <h3>📝 Practice Questions</h3>
+            <div class="question-generator">
+              <div class="question-controls">
+                <select id="questionSubject" class="question-select">
+                  <option value="">Select Subject</option>
+                </select>
+                <select id="questionTopic" class="question-select">
+                  <option value="">Select Topic</option>
+                </select>
+                <button class="btn-secondary" id="generateQuestionsBtn">
+                  🤖 Generate Multiple Choice Questions (MCQ)
+                </button>
+              </div>
+              <div id="questionsDisplay" class="questions-display"></div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn-primary" id="startTrackingBtn">
+              Start Progress Tracking
+            </button>
+          </div>
+        </section>
+
+        <!-- Step 3: Progress Tracking -->
+        <section id="trackingSection" class="section">
+          <div class="section-header">
+            <h2>📈 Progress Tracking</h2>
+            <button class="btn-secondary" id="viewPlanBtn">
+              View Full Plan
+            </button>
+          </div>
+
+          <!-- Progress Overview -->
+          <div class="progress-overview">
+            <div class="progress-bar-container">
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span class="progress-text" id="progressText">0% Complete</span>
+            </div>
+          </div>
+
+          <!-- Current Day Task -->
+          <div class="current-day-section">
+            <h3>Today's Tasks</h3>
+            <div id="currentDayTasks"></div>
+          </div>
+
+          <!-- Mark Progress -->
+          <div class="mark-progress-section">
+            <h3>Mark Today's Progress</h3>
+            <div class="progress-buttons">
+              <button class="btn-success" id="markCompletedBtn">
+                ✓ Completed
+              </button>
+              <button class="btn-warning" id="markPartialBtn">
+                ⚡ Partially Done
+              </button>
+              <button class="btn-danger" id="markMissedBtn">✗ Missed</button>
+            </div>
+          </div>
+
+          <!-- Progress History -->
+          <div class="history-section">
+            <h3>Progress History</h3>
+            <div id="progressHistory"></div>
+          </div>
+        </section>
+
+        <!-- Replan Modal -->
+        <div id="replanModal" class="modal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>⚠️ Replanning Required</h3>
+              <button class="modal-close" id="closeReplanModal">&times;</button>
+            </div>
+            <div class="modal-body" id="replanModalBody"></div>
+            <div class="modal-footer">
+              <button class="btn-secondary" id="cancelReplanBtn">Cancel</button>
+              <button class="btn-primary" id="confirmReplanBtn">
+                Confirm Replan
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app_enhanced.js"></script>
+  </body>
+</html>
